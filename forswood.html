@@ -1,0 +1,2076 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Forswood â€” Blended Scotch Whisky</title>
+  <meta name="description" content="The Forswood. A blended Scotch whisky shaped by time, tradition, and the moments it brings to life." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+
+    /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+       RESET & ROOT
+    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    @font-face {
+      font-family: 'Fenwick';
+      src: url('../assets/fonts/fenwick.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --burgundy:      #3B0D1C;
+      --burgundy-mid:  #5C1528;
+      --burgundy-deep: #220810;
+      --gold:          #C09045;
+      --gold-light:    #D4AE68;
+      --gold-pale:     #E8D5A8;
+      --cream:         #F5EDE0;
+      --cream-dark:    #EBE0CE;
+      --cream-deeper:  #DDD0BB;
+      --off-white:     #FAF7F2;
+      --text-primary:  #1E0C12;
+      --text-secondary:#5C3D48;
+      --text-muted:    #8A6A76;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      background: var(--off-white);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    button { cursor: pointer; }
+
+    /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+       AGE GATE
+    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+    #age-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: var(--burgundy-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+
+    #age-gate.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .ag-inner {
+      text-align: center;
+      max-width: 460px;
+      width: 100%;
+    }
+
+    .ag-logo {
+      width: 140px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .ag-rule {
+      width: 50px;
+      height: 1px;
+      background: var(--gold);
+      margin: 0 auto 2.5rem;
+      opacity: 0.5;
+    }
+
+    .ag-inner h1 {
+      font-family: 'Fenwick', Georgia, serif;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      color: var(--cream);
+      font-weight: normal;
+      letter-spacing: 0.04em;
+      margin-bottom: 1.2rem;
+    }
+
+    .ag-inner p {
+      color: rgba(245,237,224,0.55);
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.8;
+      max-width: 340px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .ag-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 1.75rem;
+    }
+
+    .btn-gold {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--burgundy-deep);
+      border: none;
+      padding: 0.85rem 2.5rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.25s;
+    }
+
+    .btn-gold:hover { background: var(--gold-light); }
+
+    .btn-ghost-light {
+      display: inline-block;
+      background: transparent;
+      color: rgba(245,237,224,0.65);
+      border: 1px solid rgba(245,237,224,0.2);
+      padding: 0.85rem 2.5rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.8rem;
+      font-weight: 300;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.25s, color 0.25s;
+    }
+
+    .btn-ghost-light:hover {
+      border-color: rgba(245,237,224,0.5);
+      color: rgba(245,237,224,0.9);
+    }
+
+    .ag-note {
+      font-size: 0.72rem;
+      color: rgba(245,237,224,0.25);
+      letter-spacing: 0.05em;
+    }
+
+    .ag-note a { color: rgba(245,237,224,0.35); }
+
+    /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+       MOBILE OVERLAY NAV
+    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: var(--burgundy-deep);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+
+    .mobile-nav.open { display: flex; }
+
+    .mobile-nav a {
+      font-family: 'Fenwick', Georgia, serif;
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      color: var(--cream);
+      opacity: 0.8;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .mobile-nav a:hover { opacity: 1; }
+
+    .mobile-nav-close {
+      position: absolute;
+      top: 1.75rem;
+      right: 2rem;
+      background: none;
+      border: none;
+      color: rgba(245,237,224,0.5);
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+      font-family: sans-serif;
+      transition: color 0.2s;
+    }
+
+    .mobile-nav-close:hover { color: var(--cream); }
+
+    /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+       HEADER
+    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+    #site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 1.6rem 3.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: padding 0.35s ease, background 0.4s ease, box-shadow 0.3s ease;
+    }
+
+    #site-header.scrolled {
+      background: rgba(34, 8, 16, 0.97);
+      padding: 1.1rem 3.5rem;
+      box-shadow: 0 1px 30px rgba(0,0,0,0.25);
+    }
+
+    .header-logo {
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .header-logo img {
+      height: 46px;
+      width: auto;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .header-nav a {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245,237,224,0.7);
+      cursor: pointer;
+      transition: color 0.2s;
+    }
+
+    .header-nav a:hover,
+    .header-nav a.active {
+      color: var(--cream);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      padding: 4px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--cream);
+      transition: transform 0.3s, opacity 0.3s;
+    }
+
+    /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+       PAGES
+    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+       SHARED UTILITIES
+    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+    .label {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .label-light { color: var(--gold-light); }
+
+    .rule {
+      width: 40px;
+      height: 1px;
+      background: var(--gold);
+      margin: 1.5rem 0;
+    }
+
+    .rule-center { margin: 1.5rem auto; }
+
+    .rule-dim { background: rgba(192,144,69,0.4); }
+
+    .btn-underline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      cursor: pointer;
+      transition: gap 0.2s;
+    }
+
+    .btn-underline:hover { gap: 1.2rem; }
+
+    .btn-underline::after { content: 'â†’'; font-size: 1rem; }
+
+    .btn-underline-dark { color: var(--text-primary); }
+    .btn-underline-dark::after { color: var(--text-primary); }
+
+    .btn-filled {
+      display: inline-block;
+      background: var(--burgundy);
+      color: var(--cream);
+      border: none;
+      padding: 0.9rem 2.6rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.25s;
+    }
+
+    .btn-filled:hover { background: var(--burgundy-mid); }
+
+    /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+       HOME â€” HERO
+    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 620px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('../assets/images/hero.png');
+      background-size: cover;
+      background-position: center center;
+      transform: scale(1.04);
+      transition: transform 9s ease-out;
+    }
+
+    .hero-bg.ready { transform: scale(1); }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        105deg,
+        rgba(34,8,16,0.93) 0%,
+        rgba(34,8,16,0.82) 32%,
+        rgba(34,8,16,0.45) 58%,
+        rgba(34,8,16,0.12) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 8rem;
+      max-width: 700px;
+    }
+
+    .hero-eyebrow {
+      display: block;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2rem;
+    }
+
+    .hero h1 {
+      font-family: 'Fenwick', Georgia, serif;
+      font-size: clamp(3.5rem, 7vw, 6.5rem);
+      color: var(--cream);
+      font-weight: normal;
+      line-height: 0.95;
+      letter-spacing: 0.02em;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1rem, 2vw, 1.35rem);
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(245,237,224,0.65);
+      letter-spacing: 0.12em;
+      margin-bottom: 3.5rem;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 1rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--cream);
+      cursor: pointer;
+      border-bottom: 1px solid rgba(192,144,69,0.6);
+      padding-bottom: 4px;
+      transition: border-color 0.2s, color 0.2s, gap 0.2s;
+    }
+
+    .hero-cta:hover {
+      color: var(--gold-light);
+      border-color: var(--gold-light);
+      gap: 1.4rem;
+    }
+
+    .hero-cta::after { content: 'â†“'; }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-scroll span {
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(245,237,224,0.4);
+    }
+
+    .hero-scroll-line {
+      width: 1px;
+      height: 44px;
+      background: linear-gradient(to bottom, rgba(192,144,69,0.6), transparent);
+      animation: scrollPulse 2.2s ease-in-out infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%   { opacity: 0; transform: scaleY(0); transform-origin: top; }
+      50%  { opacity: 1; transform: scaleY(1); transform-origin: top; }
+      100% { opacity: 0; transform: scaleY(1); transform-origin: bottom; }
+    }
+
+    /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+       HOME â€” INTRO
+    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+    .intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .intro-media {
+      position: relative;
+      min-height: 560px;
+      overflow: hidden;
+      background: var(--burgundy);
+    }
+
+    .intro-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .intro-body {
+      background: var(--cream);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 5.5rem;
+    }
+
+    .intro-body h2 {
+      font-family: 'Fenwick', Georgia, serif;
+      font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+      font-weight: normal;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      line-height: 1.05;
+      margin-bottom: 0.5rem;
+    }
+
+    .intro-body p {
+      font-size: 1.1rem;
+      font-weight: 300;
+      line-height: 1.9;
+      color: var(--text-secondary);
+      max-width: 420px;
+    }
+
+    .intro-body p + p { margin-top: 0.75rem; }
+
+    /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+       HOME â€” PROCESS
+    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+    .process {
+      background: var(--off-white);
+      padding: 8rem 4rem;
+      text-align: center;
+    }
+
+    .process-head {
+      max-width: 500px;
+      margin: 0 auto 5rem;
+    }
+
+    .process-head h2 {
+      font-family: 'Fenwick', Georgia, serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: normal;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+    }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .process-item {
+      padding: 3rem 2.5rem;
+      border-right: 1px solid var(--cream-deeper);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .process-item:last-child { border-right: none; }
+
+    .process-icon {
+      width: 52px;
+      height: 52px;
+      color: var(--gold);
+      margin-bottom: 1.75rem;
+      flex-shrink: 0;
+    }
+
+    .process-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: var(--gold);
+      opacity: 0.2;
+      line-height: 1;
+      margin-bottom: 1.5rem;
+    }
+
+    .process-item h3 {
+      font-family: 'Fenwick', Georgia, serif;
+      font-size: 1rem;
+      font-weight: normal;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: 0.9rem;
+    }
+
+    .process-item p {
+      font-size: 0.95rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: var(--text-secondary);
+    }
+
+    /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+       HOME â€” FEATURE CARDS
+    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+    .feature-cards {
+      background: var(--burgundy);
+    }
+
+    .feature-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .f-card {
+      padding: 5rem 4rem;
+      border-right: 1px solid rgba(245,237,224,0.07);
+      cursor: pointer;
+      transition: background 0.3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .f-card:last-child { border-right: none; }
+
+    .f-card:hover { background: var(--burgundy-mid); }
+
+    .f-card-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+    }
+
+    .f-card h3 {
+      font-family: 'Fenwick', Georgia, serif;
+      font-size: clamp(1.3rem, 2vw, 1.7rem);
+      font-weight: normal;
+      color: var(--cream);
+      letter-spacing: 0.04em;
+      line-height: 1.15;
+      flex: 1;
+      margin-bottom: 2.5rem;
+    }
+
+    .f-card-arrow {
+      color: var(--gold);
+      font-size: 1.1rem;
+      transition: transform 0.2s;
+    }
+
+    .f-card:hover .f-card-arrow { transform: translateX(8px); }
+
+    /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+       HOME â€” BRAND STORY
+    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+    .brand-story {
+      position: relative;
+      min-height: 640px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .brand-story-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('../assets/images/about.jpg');
+      background-size: cover;
+      background-position: center 30%;
+    }
+
+    .brand-story-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        100deg,
+        rgba(34,8,16,0.95) 0%,
+        rgba(34,8,16,0.88) 40%,
+        rgba(34,8,16,0.55) 70%,
+        rgba(34,8,16,0.25) 100%
+      );
+    }
+
+    .brand-story-body {
+      position: relative;
+      z-index: 2;
+      padding: 8rem 8rem;
+      max-width: 620px;
+    }
+
+    .brand-story-body h2 {
+      font-family: 'Fenwick', Georgia, serif;
+      font-size: clamp(2.2rem, 4vw, 3.5rem);
+      font-weight: normal;
+      color: var(--cream);
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+    }
+
+    .brand-story-body p {
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.9;
+      color: rgba(245,237,224,0.65);
+      margin-bottom: 0.9rem;
+    }
+
+    .brand-story-body p:last-of-type { margin-bottom: 2.5rem; }
+
+    /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+       HOME â€” TASTE / EXPERIENCE
+    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+    .taste {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .taste-media {
+      position: relative;
+      min-height: 580px;
+      overflow: hidden;
+    }
+
+    .taste-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .taste-body {
+      background: var(--cream-dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem 5.5rem;
+    }
+
+    .taste-body h2 {
+      font-family: 'Fenwick', Georgia, serif;
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      font-weight: normal;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+
+    .taste-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .taste-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      border: 1px solid var(--cream-deeper);
+      padding: 0.45rem 1.2rem;
+    }
+
+    .taste-body blockquote {
+      font-size: 1.1rem;
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--text-secondary);
+      border-left: 1px solid var(--gold);
+      padding-left: 1.5rem;
+    }
+
+    /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+       HOME â€” NEWSLETTER
+    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+    .newsletter {
+      background: var(--off-white);
+      padding: 7rem 3rem;
+      text-align: center;
+      border-top: 1px solid var(--cream-deeper);
+    }
+
+    .newsletter h2 {
+      font-family: 'Fenwick', Georgia, serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: normal;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      margin-bottom: 2.5rem;
+    }
+
+    .newsletter-form {
+      display: flex;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      border: 1px solid var(--cream-deeper);
+      border-right: none;
+      padding: 0.9rem 1.25rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-style: italic;
+      background: var(--cream);
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .newsletter-form input:focus { border-color: var(--gold); }
+
+    .newsletter-form input::placeholder { color: var(--text-muted); }
+
+    .newsletter-form button {
+      background: var(--burgundy);
+      color: var(--cream);
+      border: none;
+      padding: 0.9rem 1.8rem;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.25s;
+      white-space: nowrap;
+    }
+
+    .newsletter-form button:hover { background: var(--burgundy-mid); }
+
+    /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+       PAGE HERO (inner pages)
+    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+    .page-hero {
+      position: relative;
+      height: 52vh;
+      min-height: 380px;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 4.5rem;
+      overflow: hidden;
+    }
+
+    .page-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .page-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(34,8,16,0.88) 0%,
+        rgba(34,8,16,0.5)  45%,
+        rgba(34,8,16,0.2)  100%
+      );
+    }
+
+    .page-hero-body {
+      position: relative;
+      z-index: 2;
+      padding: 0 7rem;
+    }
+
+    .page-hero-body h1 {
+      font-family: 'Fenwick', Georgia, serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: normal;
+      color: var(--cream);
+      letter-spacing: 0.03em;
+      line-height: 1;
+    }
+
+    /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+       ABOUT â€” MAIN
+    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+    .about-main {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 620px;
+    }
+
+    .about-main-body {
+      background: var(--cream);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 7rem 5.5rem 7rem 7rem;
+      order: 1;
+    }
+
+    .about-main-body h2 {
+      font-family: 'Fenwick', Georgia, serif;
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      font-weight: normal;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .about-main-body p {
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.9;
+      color: var(--text-secondary);
+      margin-bottom: 0.85rem;
+      max-width: 460px;
+    }
+
+    .about-main-body p:last-of-type { margin-bottom: 2.5rem; }
+
+    .about-main-media {
+      position: relative;
+      overflow: hidden;
+      order: 2;
+    }
+
+    .about-main-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+       ABOUT â€” ORIGINS
+    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+    .origins {
+      background: var(--burgundy);
+      padding: 9rem 8rem;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 7rem;
+      align-items: center;
+    }
+
+    .origins-body h2 {
+      font-family: 'Fenwick', Georgia, serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: normal;
+      color: var(--cream);
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .origins-body p {
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.9;
+      color: rgba(245,237,224,0.6);
+      margin-bottom: 0.85rem;
+    }
+
+    .origins-visual {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .origins-medallion {
+      width: 220px;
+      height: 220px;
+      border: 1px solid rgba(192,144,69,0.25);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .origins-medallion::before {
+      content: '';
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(192,144,69,0.12);
+      border-radius: 50%;
+    }
+
+    .origins-medallion-text {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .origins-medallion-text .med-label {
+      display: block;
+      font-size: 0.65rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .origins-medallion-text .med-name {
+      display: block;
+      font-family: 'Fenwick', Georgia, serif;
+      font-size: 1.3rem;
+      color: var(--cream);
+      letter-spacing: 0.08em;
+    }
+
+    .origins-medallion-text .med-sub {
+      display: block;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(245,237,224,0.35);
+      margin-top: 0.4rem;
+    }
+
+    /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+       ABOUT â€” CONTACT TEASER
+    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+    .contact-teaser {
+      background: var(--cream-dark);
+      padding: 7rem 3rem;
+      text-align: center;
+    }
+
+    .contact-teaser h2 {
+      font-family: 'Fenwick', Georgia, serif;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: normal;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      margin-bottom: 2.5rem;
+    }
+
+    /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+       THE FORSWOOD â€” INTRO
+    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+    .fw-intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 680px;
+    }
+
+    .fw-intro-media {
+      position: relative;
+      overflow: hidden;
+      background: var(--burgundy);
+    }
+
+    .fw-intro-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .fw-intro-body {
+      background: var(--cream);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 7rem 5.5rem;
+    }
+
+    .fw-intro-body h2 {
+      font-family: 'Fenwick', Georgia, serif;
+      font-size: clamp(2.2rem, 3.5vw, 3.2rem);
+      font-weight: normal;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .fw-intro-body .subtitle {
+      font-size: 1.1rem;
+      font-style: italic;
+      font-weight: 300;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      margin-bottom: 0.5rem;
+    }
+
+    .fw-intro-body p {
+      font-size: 1.05rem;
+      font-weight: 300;
+      line-height: 1.9;
+      color: var(--text-secondary);
+      margin-bottom: 0.85rem;
+      max-width: 460px;
+    }
+
+    /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+       THE FORSWOOD â€” QUOTE
+    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+    .fw-quote {
+      background: var(--burgundy);
+      padding: 7rem 4rem;
+      text-align: center;
+    }
+
+    .fw-quote p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.15rem, 2.5vw, 1.55rem);
+      font-style: italic;
+      font-weight: 300;
+      line-height: 1.85;
+      color: rgba(245,237,224,0.75);
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+       THE FORSWOOD â€” DETAILED PROCESS
+    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+    .fw-process {
+      background: var(--off-white);
+      padding: 9rem 7rem;
+    }
+
+    .fw-process-head {
+      text-align: center;
+      margin-bottom: 5rem;
+    }
+
+    .fw-process-head h2 {
+      font-family: 'Fenwick', Georgia, serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: normal;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+    }
+
+    .fw-process-list {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+
+    .fw-process-step {
+      display: grid;
+      grid-template-columns: 70px 1fr;
+      gap: 2.5rem;
+      align-items: start;
+      padding: 3rem 0;
+      border-bottom: 1px solid var(--cream-deeper);
+    }
+
+    .fw-process-step:first-child { border-top: 1px solid var(--cream-deeper); }
+
+    .fw-step-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: var(--gold);
+      opacity: 0.22;
+      line-height: 1;
+      text-align: right;
+    }
+
+    .fw-step-body h3 {
+      font-family: 'Fenwick', Georgia, serif;
+      font-size: 1.1rem;
+      font-weight: normal;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+      margin-bottom: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .fw-step-body p {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--text-secondary);
+    }
+
+    /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+       CONTACT
+    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 68vh;
+    }
+
+    .contact-info {
+      background: var(--burgundy);
+      padding: 8rem 7rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .contact-info h2 {
+      font-family: 'Fenwick', Georgia, serif;
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      font-weight: normal;
+      color: var(--cream);
+      letter-spacing: 0.04em;
+      margin-bottom: 3rem;
+    }
+
+    .c-detail { margin-bottom: 2.5rem; }
+
+    .c-detail-label {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+    }
+
+    .c-detail a,
+    .c-detail p {
+      font-size: 1rem;
+      font-weight: 300;
+      line-height: 1.7;
+      color: rgba(245,237,224,0.7);
+    }
+
+    .c-detail a:hover { color: var(--cream); }
+
+    .c-socials {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .c-socials a {
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245,237,224,0.45);
+      transition: color 0.2s;
+    }
+
+    .c-socials a:hover { color: var(--gold-light); }
+
+    .contact-form-wrap {
+      background: var(--cream);
+      padding: 8rem 6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .contact-form-wrap h2 {
+      font-family: 'Fenwick', Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: normal;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      margin-bottom: 2.5rem;
+    }
+
+    .form-field { margin-bottom: 2rem; }
+
+    .form-field label {
+      display: block;
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.6rem;
+    }
+
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid var(--cream-deeper);
+      padding: 0.7rem 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      background: transparent;
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.2s;
+      resize: none;
+    }
+
+    .form-field input:focus,
+    .form-field textarea:focus { border-color: var(--gold); }
+
+    .form-field textarea { min-height: 90px; }
+
+    /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+       FOOTER
+    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+    footer {
+      background: var(--burgundy-deep);
+      padding: 5.5rem 7rem 3rem;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 3rem;
+      align-items: center;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(245,237,224,0.08);
+      margin-bottom: 2.5rem;
+    }
+
+    .footer-logo img { height: 48px; width: auto; }
+
+    .footer-brand {
+      text-align: center;
+    }
+
+    .footer-brand h3 {
+      font-family: 'Fenwick', Georgia, serif;
+      font-size: 1rem;
+      font-weight: normal;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--cream);
+      margin-bottom: 0.25rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(245,237,224,0.3);
+    }
+
+    .footer-contact {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 0.5rem;
+    }
+
+    .footer-contact a,
+    .footer-contact p {
+      font-size: 0.85rem;
+      font-weight: 300;
+      color: rgba(245,237,224,0.4);
+      line-height: 1.6;
+    }
+
+    .footer-contact a:hover { color: rgba(245,237,224,0.75); }
+
+    .footer-socials {
+      display: flex;
+      gap: 1.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .footer-socials a {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(245,237,224,0.35);
+      transition: color 0.2s;
+    }
+
+    .footer-socials a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-bottom p {
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      color: rgba(245,237,224,0.2);
+    }
+
+    /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+       RESPONSIVE â€” TABLET
+    â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+    @media (max-width: 1100px) {
+      .hero-content { padding: 0 5rem; }
+      .brand-story-body { padding: 6rem 5rem; }
+
+      .origins {
+        grid-template-columns: 1fr;
+        padding: 6rem 5rem;
+        gap: 3.5rem;
+      }
+
+      .origins-visual { justify-content: flex-start; }
+
+      .fw-process { padding: 7rem 4rem; }
+      .contact-info { padding: 6rem 4rem; }
+      .contact-form-wrap { padding: 6rem 4rem; }
+      footer { padding: 4.5rem 4rem 2.5rem; }
+    }
+
+    @media (max-width: 900px) {
+      /* Two-col â†’ single-col */
+      .intro,
+      .taste,
+      .about-main,
+      .fw-intro,
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .intro-media,
+      .taste-media,
+      .about-main-media,
+      .fw-intro-media { min-height: 400px; }
+
+      .intro-body,
+      .taste-body { padding: 4.5rem 3.5rem; }
+
+      .about-main-body { padding: 5rem 3.5rem; order: 2; }
+      .about-main-media { order: 1; min-height: 380px; }
+
+      .fw-intro-body { padding: 5rem 3.5rem; }
+
+      .contact-info { padding: 5rem 3.5rem; }
+      .contact-form-wrap { padding: 5rem 3.5rem; }
+
+      .process-grid { grid-template-columns: repeat(2, 1fr); }
+      .process-item { border-right: none; border-bottom: 1px solid var(--cream-deeper); }
+      .process-item:nth-child(2n-1) { border-right: 1px solid var(--cream-deeper); }
+      .process-item:last-child,
+      .process-item:nth-last-child(2):nth-child(odd) { border-bottom: none; }
+
+      .feature-cards-grid { grid-template-columns: 1fr; }
+      .f-card { border-right: none; border-bottom: 1px solid rgba(245,237,224,0.07); }
+      .f-card:last-child { border-bottom: none; }
+
+      .page-hero-body { padding: 0 4rem; }
+
+      .footer-top { grid-template-columns: 1fr; text-align: center; }
+      .footer-logo { display: flex; justify-content: center; }
+      .footer-contact { align-items: center; }
+      footer { padding: 4rem 3rem 2.5rem; }
+    }
+
+    @media (max-width: 640px) {
+      #site-header { padding: 1.1rem 1.5rem; }
+      #site-header.scrolled { padding: 0.85rem 1.5rem; }
+      .header-logo img { height: 38px; }
+      .header-nav { display: none; }
+      .hamburger { display: flex; }
+
+      .hero-content { padding: 0 2rem; }
+      .hero h1 { font-size: clamp(2.8rem, 13vw, 5rem); }
+
+      .brand-story-body { padding: 5rem 2rem; max-width: 100%; }
+
+      .process-grid { grid-template-columns: 1fr; }
+      .process-item { border-right: none !important; border-bottom: 1px solid var(--cream-deeper); }
+
+      .origins { padding: 5rem 2rem; }
+
+      .fw-process { padding: 5rem 2rem; }
+      .fw-process-step { grid-template-columns: 1fr; gap: 0.75rem; }
+      .fw-step-num { text-align: left; font-size: 2.5rem; }
+
+      .fw-quote { padding: 5rem 2rem; }
+
+      .contact-info { padding: 4.5rem 2rem; }
+      .contact-form-wrap { padding: 4.5rem 2rem; }
+
+      .page-hero-body { padding: 0 2rem; }
+
+      .newsletter-form { flex-direction: column; }
+      .newsletter-form input { border-right: 1px solid var(--cream-deeper); }
+
+      footer { padding: 3.5rem 1.75rem 2rem; }
+      .footer-top { gap: 2rem; }
+    }
+
+  </style>
+</head>
+<body>
+
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+     AGE GATE
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+<div id="age-gate">
+  <div class="ag-inner">
+    <img src="../assets/images/logo-white.png" alt="The Forswood" class="ag-logo">
+    <div class="ag-rule"></div>
+    <h1>Are You Over 18?</h1>
+    <p>This website requires you to be 18 years of age or older to access it. Please verify your age to continue.</p>
+    <div class="ag-buttons">
+      <button class="btn-gold" onclick="agePass()">Yes I am</button>
+      <button class="btn-ghost-light" onclick="ageDeny()">No I am not</button>
+    </div>
+    <p class="ag-note">By entering, you agree to our <a href="#">Privacy Policy</a>.</p>
+  </div>
+</div>
+
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+     MOBILE NAV OVERLAY
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+<nav class="mobile-nav" id="mobile-nav" role="navigation" aria-label="Mobile navigation">
+  <button class="mobile-nav-close" onclick="closeMobileNav()" aria-label="Close menu">âœ•</button>
+  <a onclick="go('home')">Home</a>
+  <a onclick="go('about')">About Us</a>
+  <a onclick="go('forswood')">The Forswood</a>
+  <a onclick="go('contact')">Contact Us</a>
+</nav>
+
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+     HEADER
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+<header id="site-header" role="banner">
+  <div class="header-logo" onclick="go('home')" role="link" aria-label="The Forswood â€” Home">
+    <img src="../assets/images/logo-white.png" alt="The Forswood" id="header-logo">
+  </div>
+  <nav aria-label="Main navigation">
+    <ul class="header-nav">
+      <li><a onclick="go('home')"     data-page="home">Home</a></li>
+      <li><a onclick="go('about')"    data-page="about">About Us</a></li>
+      <li><a onclick="go('forswood')" data-page="forswood">The Forswood</a></li>
+      <li><a onclick="go('contact')"  data-page="contact">Contact Us</a></li>
+    </ul>
+  </nav>
+  <button class="hamburger" onclick="openMobileNav()" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+     PAGE: HOME
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+<main id="page-home" class="page active" role="main">
+
+  <!-- Hero -->
+  <section class="hero" aria-label="Hero">
+    <div class="hero-bg" id="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-eyebrow">Blended Scotch Whisky</span>
+      <h1>A Promise<br>Kept</h1>
+      <h2>Shaped by Scotland</h2>
+      <button class="hero-cta" onclick="scrollTo('intro')">Explore</button>
+    </div>
+    <div class="hero-scroll" aria-hidden="true">
+      <span>Scroll</span>
+      <div class="hero-scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- Intro -->
+  <section class="intro" id="intro">
+    <div class="intro-media">
+      <img src="../assets/images/bottle-label.png" alt="The Forswood Smooth Gold â€” label detail" loading="lazy">
+    </div>
+    <div class="intro-body">
+      <span class="label">Original Recipe</span>
+      <h2>Scotch<br>Whisky</h2>
+      <div class="rule"></div>
+      <p>Crafted in Scotland, The Forswood is a smooth, signature blend shaped by time, patience, and the work of many hands.</p>
+      <p>A whisky made to be shared, and remembered.</p>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="process">
+    <div class="process-head">
+      <span class="label">The Craft</span>
+      <h2>From Scotland,<br>With Care</h2>
+      <div class="rule rule-center"></div>
+    </div>
+    <div class="process-grid">
+
+      <div class="process-item">
+        <div class="process-icon" aria-hidden="true">
+          <svg viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M26 8 C26 8 14 19 14 30 C14 38.8 19.4 44 26 44 C32.6 44 38 38.8 38 30 C38 19 26 8 26 8Z"/>
+            <path d="M20 33 C20 33 22.5 29 26 29 C29.5 29 32 33 32 33"/>
+            <line x1="26" y1="44" x2="26" y2="48"/>
+          </svg>
+        </div>
+        <h3>Malting</h3>
+        <p>A careful selection of aged malts brings depth, character, and balance.</p>
+      </div>
+
+      <div class="process-item">
+        <div class="process-icon" aria-hidden="true">
+          <svg viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+            <ellipse cx="26" cy="20" rx="14" ry="7"/>
+            <path d="M12 20 L12 34 C12 38.4 18.3 42 26 42 C33.7 42 40 38.4 40 34 L40 20"/>
+            <path d="M17 28 C19.5 30 22.5 31 26 31 C29.5 31 32.5 30 35 28"/>
+          </svg>
+        </div>
+        <h3>Mashing</h3>
+        <p>Pure water and grain form the foundation of a smooth, mellow spirit.</p>
+      </div>
+
+      <div class="process-item">
+        <div class="process-icon" aria-hidden="true">
+          <svg viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 10 L20 24 C20 24 11 29 11 37 C11 41.4 17.7 45 26 45 C34.3 45 41 41.4 41 37 C41 29 32 24 32 24 L32 10"/>
+            <line x1="17" y1="10" x2="35" y2="10"/>
+            <path d="M22 17 C24 19 28 19 30 17"/>
+          </svg>
+        </div>
+        <h3>Distillation</h3>
+        <p>Time-honoured methods refine the whisky, shaping its signature character.</p>
+      </div>
+
+      <div class="process-item">
+        <div class="process-icon" aria-hidden="true">
+          <svg viewBox="0 0 52 52" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="8" y="16" width="36" height="22" rx="5"/>
+            <path d="M16 16 L16 10"/>
+            <path d="M36 16 L36 10"/>
+            <line x1="8" y1="24" x2="44" y2="24"/>
+            <path d="M21 34 L31 34"/>
+            <circle cx="26" cy="34" r="1.2" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <h3>Maturation</h3>
+        <p>Resting in casks, the whisky develops warmth, softness, and quiet complexity.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Feature Cards -->
+  <section class="feature-cards" aria-label="Navigation highlights">
+    <div class="feature-cards-grid">
+      <div class="f-card" onclick="go('about')" role="link" tabindex="0">
+        <span class="f-card-label">About Us</span>
+        <h3>Our Story</h3>
+        <span class="f-card-arrow" aria-hidden="true">â†’</span>
+      </div>
+      <div class="f-card" role="link" tabindex="0">
+        <span class="f-card-label">Distribution</span>
+        <h3>Worldwide Presence</h3>
+        <span class="f-card-arrow" aria-hidden="true">â†’</span>
+      </div>
+      <div class="f-card" onclick="go('forswood')" role="link" tabindex="0">
+        <span class="f-card-label">The Forswood</span>
+        <h3>Discover the Blend</h3>
+        <span class="f-card-arrow" aria-hidden="true">â†’</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Story -->
+  <section class="brand-story" aria-label="Brand story">
+    <div class="brand-story-bg"></div>
+    <div class="brand-story-overlay"></div>
+    <div class="brand-story-body">
+      <span class="label">A Long Journey</span>
+      <h2>Perfected in<br>Every Sip</h2>
+      <div class="rule rule-dim"></div>
+      <p>From the landscapes of Scotland to the moments we share, The Forswood is shaped by time and intention.</p>
+      <p>Each bottle carries the work of generations â€” not only in how it is made, but in how it is enjoyed.</p>
+      <button class="btn-underline" onclick="go('about')">Discover More</button>
+    </div>
+  </section>
+
+  <!-- Taste / Experience -->
+  <section class="taste" aria-label="The experience">
+    <div class="taste-media">
+      <img src="../assets/images/recipe.png" alt="The Forswood â€” a whisky poured over ice" loading="lazy">
+    </div>
+    <div class="taste-body">
+      <span class="label">Tasting Notes</span>
+      <h2>The Experience</h2>
+      <div class="rule"></div>
+      <div class="taste-tags" aria-label="Flavour attributes">
+        <span class="taste-tag">Smooth</span>
+        <span class="taste-tag">Balanced</span>
+        <span class="taste-tag">Warming</span>
+        <span class="taste-tag">Mellow</span>
+      </div>
+      <blockquote>
+        A whisky that settles naturally into the moment.<br>
+        Soft, rounded, and quietly expressive.
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter" aria-label="Newsletter signup">
+    <span class="label" style="text-align:center;">Updates</span>
+    <h2>Stay Connected</h2>
+    <form class="newsletter-form" onsubmit="handleNewsletter(event)" novalidate>
+      <input type="email" placeholder="Your email address" required aria-label="Email address">
+      <button type="submit">Sign Up</button>
+    </form>
+  </section>
+
+</main>
+
+
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+     PAGE: ABOUT US
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+<main id="page-about" class="page" role="main">
+
+  <section class="page-hero" aria-label="About Us">
+    <div class="page-hero-bg" style="background-image:url('../assets/images/about.jpg');"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-body">
+      <span class="label label-light">The Forswood</span>
+      <h1>About Us</h1>
+    </div>
+  </section>
+
+  <section class="about-main">
+    <div class="about-main-body">
+      <span class="label">The Forswood</span>
+      <h2>Crafted by Time</h2>
+      <div class="rule"></div>
+      <p>The Forswood is built on a simple idea â€” that time matters. Time taken in the making, and time shared in the moment.</p>
+      <p>Rooted in Scotland, the home of whisky, our blend reflects generations of knowledge, care, and quiet refinement.</p>
+      <button class="btn-underline btn-underline-dark" onclick="go('forswood')">Explore The Whisky</button>
+    </div>
+    <div class="about-main-media">
+      <img src="../assets/images/about-page.png" alt="Whisky casks maturing in a Scottish warehouse" loading="lazy">
+    </div>
+  </section>
+
+  <section class="origins" aria-label="Our origins">
+    <div class="origins-body">
+      <span class="label">Our Origins</span>
+      <h2>Born of Many<br>Moments</h2>
+      <div class="rule rule-dim"></div>
+      <p>Every bottle is the result of countless steps, people, and decisions. From the first selection of grain to the final pour, each moment plays its part.</p>
+      <p>The Forswood is not defined by a single story, but by the many that come together within it.</p>
+    </div>
+    <div class="origins-visual" aria-hidden="true">
+      <div class="origins-medallion">
+        <div class="origins-medallion-text">
+          <span class="med-label">Est. 2020</span>
+          <span class="med-name">Scotland</span>
+          <span class="med-sub">Product of Scotland</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-teaser" aria-label="Contact invitation">
+    <span class="label" style="text-align:center;">Reach Us</span>
+    <h2>Get In Touch</h2>
+    <div class="rule rule-center" style="margin-bottom:2.5rem;"></div>
+    <button class="btn-filled" onclick="go('contact')">Contact Us</button>
+  </section>
+
+</main>
+
+
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+     PAGE: THE FORSWOOD
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+<main id="page-forswood" class="page" role="main">
+
+  <section class="page-hero" aria-label="The Forswood">
+    <div class="page-hero-bg" style="background-image:url('../assets/images/hero.png');"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-body">
+      <span class="label label-light">A Promise Kept</span>
+      <h1>The Forswood</h1>
+    </div>
+  </section>
+
+  <section class="fw-intro">
+    <div class="fw-intro-media">
+      <img src="../assets/images/bottle-label.png" alt="The Forswood Smooth Gold label" loading="lazy">
+    </div>
+    <div class="fw-intro-body">
+      <span class="label">A Promise Kept</span>
+      <h2>The Forswood</h2>
+      <p class="subtitle">A Whisky Worth Sharing</p>
+      <div class="rule"></div>
+      <p>The Forswood is a blended Scotch whisky shaped by time, tradition, and the moments it brings to life.</p>
+      <p>Crafted from carefully selected malts and grains, it offers a smooth and balanced character â€” approachable, yet refined.</p>
+      <p>It is a whisky made not only to be tasted, but to be experienced.</p>
+    </div>
+  </section>
+
+  <section class="fw-quote" aria-label="Brand statement">
+    <div class="rule rule-center" style="margin-bottom:2.5rem;"></div>
+    <p>Distilled and matured in Scotland, The Forswood reflects the quiet confidence of its origin. Each sip carries warmth, depth, and a sense of ease â€” a whisky that belongs in moments that matter.</p>
+    <div class="rule rule-center" style="margin-top:2.5rem;"></div>
+  </section>
+
+  <section class="fw-process" aria-label="How it is made">
+    <div class="fw-process-head">
+      <span class="label">How It's Made</span>
+      <h2>The Making of The Forswood</h2>
+      <div class="rule rule-center"></div>
+    </div>
+    <div class="fw-process-list">
+      <div class="fw-process-step">
+        <div class="fw-step-num">01</div>
+        <div class="fw-step-body">
+          <h3>Malting</h3>
+          <p>A blend of aged malts from Scotland's key regions creates depth and character.</p>
+        </div>
+      </div>
+      <div class="fw-process-step">
+        <div class="fw-step-num">02</div>
+        <div class="fw-step-body">
+          <h3>Mashing</h3>
+          <p>Grain and water come together to begin a smooth, balanced foundation.</p>
+        </div>
+      </div>
+      <div class="fw-process-step">
+        <div class="fw-step-num">03</div>
+        <div class="fw-step-body">
+          <h3>Distillation</h3>
+          <p>Carefully refined to preserve softness and subtle complexity.</p>
+        </div>
+      </div>
+      <div class="fw-process-step">
+        <div class="fw-step-num">04</div>
+        <div class="fw-step-body">
+          <h3>Maturation</h3>
+          <p>Time in cask brings warmth, roundness, and a lasting finish.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+     PAGE: CONTACT
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+<main id="page-contact" class="page" role="main">
+
+  <section class="page-hero" style="height:38vh; min-height:280px;" aria-label="Contact">
+    <div class="page-hero-bg" style="background-image:url('../assets/images/footer-bg.jpg');"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-body">
+      <h1>Contact Us</h1>
+    </div>
+  </section>
+
+  <section class="contact-layout">
+    <div class="contact-info">
+      <span class="label">Reach Us</span>
+      <h2>Let's Talk</h2>
+      <div class="rule rule-dim" style="margin-bottom:3rem;"></div>
+      <div class="c-detail">
+        <span class="c-detail-label">Email</span>
+        <a href="mailto:Info@evercraft.ge">Info@evercraft.ge</a>
+      </div>
+      <div class="c-detail">
+        <span class="c-detail-label">Address</span>
+        <p>36 Ksani Street<br>Tbilisi, Georgia</p>
+      </div>
+      <div class="c-detail" style="margin-top:1rem;">
+        <span class="c-detail-label">Follow</span>
+        <div class="c-socials">
+          <a href="#" target="_blank" rel="noopener">Facebook</a>
+          <a href="#" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-wrap">
+      <span class="label">Send a Message</span>
+      <h2>We'd Love to<br>Hear From You</h2>
+      <form onsubmit="handleContact(event)" novalidate>
+        <div class="form-field">
+          <label for="c-name">Name</label>
+          <input type="text" id="c-name" placeholder="Your name" required autocomplete="name">
+        </div>
+        <div class="form-field">
+          <label for="c-email">Email</label>
+          <input type="email" id="c-email" placeholder="Your email address" required autocomplete="email">
+        </div>
+        <div class="form-field">
+          <label for="c-message">Message</label>
+          <textarea id="c-message" placeholder="Your messageâ€¦" required></textarea>
+        </div>
+        <button type="submit" class="btn-gold" id="contact-submit" style="margin-top:0.5rem;">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+
+<!-- â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+     FOOTER
+â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• -->
+<footer role="contentinfo">
+  <div class="footer-top">
+    <div class="footer-logo">
+      <img src="../assets/images/logo-white.png" alt="The Forswood">
+    </div>
+    <div class="footer-brand">
+      <h3>Forswood</h3>
+      <p>Scotch Whisky</p>
+    </div>
+    <div class="footer-contact">
+      <a href="mailto:Info@evercraft.ge">Info@evercraft.ge</a>
+      <p>36 Ksani Street, Tbilisi, Georgia</p>
+      <div class="footer-socials">
+        <a href="#" target="_blank" rel="noopener">Facebook</a>
+        <a href="#" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Â© Forswood. All rights reserved.</p>
+    <p>Please drink responsibly. 18+ only.</p>
+  </div>
+</footer>
+
+
+<script>
+  /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+     SITE CONFIG
+  â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+  const SITE = {
+    pages: ['home', 'about', 'forswood', 'contact'],
+    brand: 'The Forswood',
+    email: 'Info@evercraft.ge',
+    address: '36 Ksani Street, Tbilisi, Georgia',
+  };
+
+  /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+     AGE GATE
+  â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+  function agePass() {
+    sessionStorage.setItem('fw_age', '1');
+    document.getElementById('age-gate').classList.add('hidden');
+  }
+
+  function ageDeny() {
+    window.location.href = 'https://www.drinkaware.co.uk/';
+  }
+
+  if (sessionStorage.getItem('fw_age')) {
+    document.getElementById('age-gate').classList.add('hidden');
+  }
+
+  /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+     NAVIGATION
+  â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+  let activePage = 'home';
+
+  function go(page) {
+    if (!SITE.pages.includes(page)) return;
+
+    // Hide all pages
+    SITE.pages.forEach(p => {
+      const el = document.getElementById('page-' + p);
+      if (el) el.classList.remove('active');
+    });
+
+    // Show target page
+    const target = document.getElementById('page-' + page);
+    if (target) target.classList.add('active');
+
+    // Update nav active state
+    document.querySelectorAll('.header-nav a').forEach(a => {
+      a.classList.toggle('active', a.dataset.page === page);
+    });
+
+    activePage = page;
+    closeMobileNav();
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    updateHeader();
+  }
+
+  /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+     HEADER SCROLL
+  â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+  function updateHeader() {
+    const h = document.getElementById('site-header');
+    h.classList.toggle('scrolled', window.scrollY > 50);
+  }
+
+  window.addEventListener('scroll', updateHeader, { passive: true });
+
+  /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+     HERO BG KEN BURNS
+  â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+  setTimeout(() => {
+    const bg = document.getElementById('hero-bg');
+    if (bg) bg.classList.add('ready');
+  }, 80);
+
+  /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+     SCROLL TO SECTION (Home â†’ intro)
+  â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+  function scrollTo(id) {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+     MOBILE NAV
+  â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+  function openMobileNav() {
+    const nav = document.getElementById('mobile-nav');
+    nav.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    document.querySelector('.hamburger').setAttribute('aria-expanded', 'true');
+  }
+
+  function closeMobileNav() {
+    const nav = document.getElementById('mobile-nav');
+    nav.classList.remove('open');
+    document.body.style.overflow = '';
+    const btn = document.querySelector('.hamburger');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+
+  /* Keyboard nav â€” close on Escape */
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeMobileNav();
+  });
+
+  /* Card keyboard activation */
+  document.querySelectorAll('.f-card[tabindex]').forEach(card => {
+    card.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        card.click();
+      }
+    });
+  });
+
+  /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+     FORMS
+  â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+  function handleNewsletter(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    const orig = btn.textContent;
+    btn.textContent = 'Thank You';
+    btn.style.opacity = '0.75';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = orig;
+      btn.style.opacity = '';
+      btn.disabled = false;
+      e.target.reset();
+    }, 3500);
+  }
+
+  function handleContact(e) {
+    e.preventDefault();
+    const btn = document.getElementById('contact-submit');
+    const orig = btn.textContent;
+    btn.textContent = 'Message Sent';
+    btn.style.opacity = '0.75';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = orig;
+      btn.style.opacity = '';
+      btn.disabled = false;
+      e.target.reset();
+    }, 3500);
+  }
+
+  /* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
+     INIT
+  â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
+  updateHeader();
+</script>
+
+</body>
+</html>
+
